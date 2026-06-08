@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Curso de Contabilidade Professor Moreira Premium - Quiz Aula 1</title>
+<style>
+:root{
+  --azul:#06245a;--azul2:#0b3f8a;--dourado:#f2c14e;--rosa:#ffe6f1;--verde:#dff8e8;--vermelho:#ffe0e0;--papel:#fffdf8;--texto:#101010;--madeira:#8b5a2b;--mesa:#6c3f1f;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at top,#eef5ff 0,#dfe9fb 45%,#c9d8f2 100%);color:var(--texto);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;left:0;right:0;bottom:0;height:21vh;background:linear-gradient(180deg,#8b5a2b,#5a3217);box-shadow:0 -12px 30px rgba(0,0,0,.22);z-index:-1}
+.app{width:min(1380px,96vw);min-height:100vh;margin:0 auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.header{background:linear-gradient(135deg,var(--azul),#021431);color:#fff;border-radius:20px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:0 10px 24px rgba(0,0,0,.25);border:2px solid rgba(242,193,78,.65)}
+.brand h1{font-size:24px;margin:0;font-weight:900;letter-spacing:.2px}.brand p{margin:4px 0 0;font-size:14px;font-weight:800;color:#ffe9a8}.badge{background:#fff;color:var(--azul);border-radius:999px;padding:10px 14px;font-weight:900;border:2px solid var(--dourado);white-space:nowrap}
+.card{background:rgba(255,255,255,.94);border:3px solid var(--azul);border-radius:24px;padding:18px;box-shadow:0 16px 35px rgba(0,0,0,.18);flex:1;min-height:calc(100vh - 125px)}
+.start{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}.hero{background:linear-gradient(180deg,#fff,var(--rosa));border:2px solid #f4abc9;border-radius:24px;padding:32px;text-align:center}.hero h2{font-size:44px;color:var(--azul);margin:8px 0 12px;font-weight:1000}.hero p{font-size:24px;line-height:1.35;font-weight:800}.input{font-size:24px;padding:18px;border:3px solid var(--azul);border-radius:16px;width:100%;margin:14px 0;background:#fff}
+.btn{border:0;border-radius:16px;padding:15px 18px;font-size:18px;font-weight:900;cursor:pointer;background:linear-gradient(180deg,var(--azul2),var(--azul));color:#fff;box-shadow:0 6px 0 #03152f;transition:.15s}.btn:active{transform:translateY(2px);box-shadow:0 3px 0 #03152f}.btn.secondary{background:#fff;color:var(--azul);border:2px solid var(--azul);box-shadow:none}.btn.danger{background:linear-gradient(180deg,#c62035,#8b0018);box-shadow:0 6px 0 #520010}.btn.whats{background:linear-gradient(180deg,#19ad66,#075e54);box-shadow:0 6px 0 #06463f}
+.premium-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(560px,1.18fr);gap:16px;height:100%}.main-panel{display:flex;flex-direction:column;min-width:0}.stats{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:900;margin-bottom:10px}.pill{background:#f2f6ff;border:1px solid #cbd9f5;border-radius:999px;padding:8px 10px;text-align:center;flex:1}
+.progress{background:#d8e2f8;border-radius:999px;height:16px;overflow:hidden;margin:8px 0 12px}.bar{height:100%;background:linear-gradient(90deg,var(--azul),var(--dourado));width:0%;transition:.3s}.screen-title{font-size:18px;font-weight:1000;color:var(--azul);margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px}
+.question-box{background:var(--rosa);border-radius:20px;padding:18px;border:2px solid #f5a9c6;box-shadow:inset 0 0 0 4px rgba(255,255,255,.4);flex:1}.question{font-size:18px;line-height:1.32;font-weight:850;white-space:pre-line}.alternatives{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}.alt{width:100%;text-align:left;background:#fff;border:2px solid var(--azul);border-radius:15px;padding:10px 12px;font-size:16px;line-height:1.22;font-weight:850;color:#000;box-shadow:0 4px 0 rgba(6,36,90,.16)}.alt:hover{transform:translateY(-1px)}.alt.selected{background:#fff4bf;border-color:#d6a900;box-shadow:0 0 0 4px rgba(242,193,78,.35)}.alt.correct{background:#10a64a;color:#fff;border-color:#087333}.alt.wrong{background:#d71920;color:#fff;border-color:#9d1016}.alt.locked{pointer-events:none}.feedback{margin-top:12px;font-size:18px;font-weight:900;padding:12px;border-radius:14px;display:none}.feedback.ok{display:block;background:var(--verde);border:2px solid #17a34a}.feedback.bad{display:block;background:var(--vermelho);border:2px solid #d71920}
+.answer-box{background:var(--verde);border:2px solid #43b36c;border-radius:20px;padding:22px;min-height:360px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.42)}.answer-box h2{font-size:24px;margin:0 0 12px;color:#075e2b}.answer-box p{font-size:20px;line-height:1.42;font-weight:750}.nav{display:flex;gap:10px;margin-top:14px}.nav .btn{flex:1;font-size:17px;padding:14px 10px}.hidden{display:none!important}
+.wacom-desk{background:linear-gradient(180deg,#4b2b17,#2c170b);border-radius:24px;padding:14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),0 12px 26px rgba(0,0,0,.26);position:relative;overflow:hidden;min-height:620px}.wacom-title{color:#ffe9a8;text-align:center;font-size:18px;font-weight:1000;margin:0 0 10px}.tablet{background:#111;border:14px solid #222;border-radius:24px;padding:10px;box-shadow:0 12px 25px rgba(0,0,0,.38);height:470px;position:relative}.tablet-screen{background:#f7fbff;border-radius:10px;width:100%;height:100%;position:relative;overflow:hidden}.wacom-canvas{width:100%;height:100%;display:block;touch-action:none;background:repeating-linear-gradient(0deg,#ffffff,#ffffff 29px,#e8eefb 30px),repeating-linear-gradient(90deg,transparent,transparent 29px,#f0f4ff 30px)}.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}.tool{border-radius:14px;padding:10px 6px;background:#fff;color:#111;font-weight:900;text-align:center;border:2px solid #e8d5a2;font-size:13px}.penrow{display:flex;gap:10px;margin-top:12px;align-items:center;justify-content:center}.pen{width:80px;height:12px;border-radius:999px;background:#111;box-shadow:0 4px 8px rgba(0,0,0,.35);position:relative}.pen.blue{background:#1146c7}.pen.red{background:#d71920}.pen.black{background:#111}.marker{width:92px;height:18px;border-radius:6px;background:#ffe85c;border:2px solid #d4b500}.eraser{width:54px;height:30px;border-radius:8px;background:linear-gradient(90deg,#f7b4cf,#fff);border:2px solid #eee}.ruler-h{position:absolute;left:20px;right:20px;bottom:18px;height:24px;background:rgba(255,232,100,.72);border:1px solid #b89500;border-radius:5px}.ruler-v{position:absolute;right:18px;top:68px;width:24px;height:250px;background:rgba(255,232,100,.72);border:1px solid #b89500;border-radius:5px}.wacom-note{background:#fff8d9;border:2px dashed #e0b800;border-radius:16px;padding:12px;margin-top:12px;font-size:15px;font-weight:850;line-height:1.35;color:#272000}.canvas-actions{display:flex;gap:8px;margin-top:10px}.mini-btn{flex:1;border:0;border-radius:12px;padding:9px;background:#fff;color:var(--azul);font-weight:1000;cursor:pointer}
+.footer{font-size:13px;text-align:center;color:#1f2a44;margin-top:2px;font-weight:900}.final h2{font-size:38px;color:var(--azul);text-align:center;margin:10px 0}.score{font-size:26px;text-align:center;font-weight:1000;background:#fff4bf;border:2px solid #d6a900;border-radius:18px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:14px}.qdot{border-radius:10px;background:#e9eefb;padding:10px;text-align:center;font-weight:900;border:1px solid #ccd7f0}.qdot.ok{background:#bdf2ce}.qdot.bad{background:#ffc4c4}
+@media(max-width:900px){body:before{height:13vh}.app{width:100%;padding:10px}.header{display:block;text-align:center}.brand h1{font-size:18px}.badge{display:inline-block;margin-top:8px;font-size:12px}.card{min-height:calc(100vh - 115px);padding:12px;border-radius:18px}.start,.premium-grid{display:block}.hero{padding:18px}.hero h2{font-size:30px}.hero p{font-size:18px}.wacom-desk{margin-top:12px;min-height:430px}.tablet{height:250px}.question{font-size:18px}.alt{font-size:16px}.answer-box p{font-size:18px}.grid{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header"><div class="brand"><h1>Curso de Contabilidade Professor Moreira Premium</h1><p>Quiz Aula 1 • Conceitos Iniciais • WhatsApp (61) 98532-3574</p></div><div class="badge">Mesa Wacom + Lousa Digital</div></div>
+  <div id="quizScreen" class="card"><div class="premium-grid"><div class="main-panel"><div class="stats"><div class="pill">Aula Premium • Questão sem gabarito marcado</div><div class="pill" id="progressPill">1/30</div></div><div class="progress"><div class="bar" id="bar"></div></div><div class="screen-title">Marque a resposta correta</div><div class="question-box"><div id="questionText" class="question"></div><div id="alts" class="alternatives"></div><div id="feedback" class="feedback"></div></div><div class="nav"><button class="btn secondary" onclick="prevQuestion()">◀ Voltar</button><button id="explainBtn" class="btn" onclick="showAnswer()" disabled>Ver explicação ▶</button></div></div><div class="wacom-desk"><p class="wacom-title">Lousa de Apoio</p><div class="tablet"><div class="tablet-screen"><canvas class="wacom-canvas"></canvas></div></div><div class="canvas-actions"><button class="mini-btn" onclick="clearCanvases()">Limpar lousa</button><button class="mini-btn" onclick="setPenColor('#1146c7')">Azul</button><button class="mini-btn" onclick="setPenColor('#d71920')">Vermelha</button><button class="mini-btn" onclick="setPenColor('#111111')">Preta</button></div><div class="penrow"><div class="pen blue"></div><div class="pen red"></div><div class="pen black"></div><div class="marker"></div><div class="eraser"></div></div><div class="ruler-h"></div><div class="ruler-v"></div><div class="wacom-note">Use a lousa para resolver mentalmente: débito, crédito, ativo, passivo, PL e equação patrimonial.</div></div></div></div>
+  <div id="answerScreen" class="card hidden"><div class="premium-grid"><div class="main-panel"><div class="stats"><div class="pill">Resposta Comentada • Professor Moreira</div><div class="pill" id="progressPill2">1/30</div></div><div class="progress"><div class="bar" id="bar2"></div></div><div class="screen-title">Resposta Comentada</div><div class="answer-box"><h2 id="answerTitle"></h2><p id="answerExplanation"></p></div><div class="nav"><button class="btn secondary" onclick="backToQuestion()">◀ Questão</button><button class="btn" onclick="nextQuestion()">Próxima ▶</button></div></div><div class="wacom-desk"><p class="wacom-title">Mesa Wacom - Comentário</p><div class="tablet"><div class="tablet-screen"><canvas class="wacom-canvas"></canvas></div></div><div class="canvas-actions"><button class="mini-btn" onclick="clearCanvases()">Limpar lousa</button><button class="mini-btn" onclick="setPenColor('#1146c7')">Azul</button><button class="mini-btn" onclick="setPenColor('#d71920')">Vermelha</button><button class="mini-btn" onclick="setPenColor('#111111')">Preta</button></div><div class="penrow"><div class="pen blue"></div><div class="pen red"></div><div class="pen black"></div><div class="marker"></div><div class="eraser"></div></div><div class="ruler-h"></div><div class="ruler-v"></div><div class="wacom-note">Área para reforçar o gabarito, destacar palavras-chave e montar o raciocínio da banca.</div></div></div></div>
+  <div id="finalScreen" class="card final hidden"><h2>Resultado da Aula Premium</h2><div class="score" id="finalScore"></div><button class="btn whats" onclick="sendFinal()">Enviar resultado ao professor</button><button class="btn danger" style="margin-top:10px;width:100%" onclick="resetQuiz()">Reiniciar</button><div id="resultGrid" class="grid"></div></div>
+  <div class="footer">Curso de Contabilidade Professor Moreira Premium • Mapas Mentais • Quizzes • Teoria • Vídeos • WhatsApp (61) 98532-3574</div>
+</div>
+<script>
+
+const WHATS='5561985323574';
+const questions = [
+{q:`01. (FGV/ASSISTENTE EM ADMINISTRAÇÃO TCE PI 2021) Os registros de operações realizadas em uma empresa têm o objetivo de gerar informações úteis para a gestão organizacional. Embora seja fornecida uma diversidade de informações nos relatórios contábeis, o objeto da contabilidade é o:`,alts:[`a) controle de receitas e despesas;`,`b) fluxo de caixa das entidades;`,`c) lucro das entidades;`,`d) patrimônio das entidades;`,`e) valor de mercado das entidades.`],ans:3,exp:`Gabarito: D. O objeto da Contabilidade é o patrimônio das entidades, formado por bens, direitos e obrigações.`},
+{q:`02. (FGV/TÉCNICO EM CONTABILIDADE ALBA 2014) Assinale a opção que indica o objeto da Contabilidade.`,alts:[`a) Os ativos.`,`b) As receitas.`,`c) O patrimônio.`,`d) As demonstrações contábeis.`,`e) O balanço patrimonial.`],ans:2,exp:`Gabarito: C. A Contabilidade estuda, registra e controla o patrimônio.`},
+{q:`03. (FCC/ANALISTA JUDICIÁRIO TRT 21ª REGIÃO 2003) O objeto da Contabilidade é`,alts:[`(A) a conta.`,`(B) o lançamento (registro).`,`(C) o balanço patrimonial.`,`(D) a demonstração do resultado do exercício.`,`(E) o patrimônio.`],ans:4,exp:`Gabarito: E. Conta, lançamento e demonstrações são instrumentos; o objeto é o patrimônio.`},
+{q:`04. (FCC/ANALISTA JUDICIÁRIO TRT 21ª REGIÃO 2003) O patrimônio, em Contabilidade, é definido como um conjunto de`,alts:[`(A) direitos.`,`(B) bens, direitos e obrigações.`,`(C) direitos e obrigações.`,`(D) bens, direitos, obrigações e patrimônio líquido.`,`(E) recursos.`],ans:1,exp:`Gabarito: B. Patrimônio é o conjunto de bens, direitos e obrigações.`},
+{q:`05. (FGV/TÉCNICO EM CONTABILIDADE FUNSAUDE 2021) O campo de atuação da Contabilidade é muito amplo e abrange diferentes segmentos. Com relação às finalidades de cada segmento, assinale a afirmativa correta.`,alts:[`a) A Contabilidade de Custos é utilizada exclusivamente pela Contabilidade Gerencial.`,`b) A Contabilidade Gerencial abrange as informações a serem fornecidas aos tomadores de decisão, isto é, às pessoas internas à organização.`,`c) A Contabilidade Fiscal tem como objetivo orientar investidores e credores na decisão de onde alocar seus recursos.`,`d) A Contabilidade Financeira é utilizada internamente para decisões sobre a produção de novos produtos.`,`e) A Contabilidade Pública objetiva fornecer informação ao Governo, principalmente à Secretaria da Receita Federal do Brasil.`],ans:1,exp:`Gabarito: B. A Contabilidade Gerencial é voltada principalmente aos usuários internos, auxiliando gestores na tomada de decisão.`},
+{q:`06. (FGV/ANALISTA DE CONTROLE INTERNO PREFEITURA DE RECIFE 2014) As opções a seguir apresentam objetivos da Contabilidade, à exceção de uma. Assinale-a.`,alts:[`a) A medição dos recursos que determinada entidade possui.`,`b) A evidenciação dos direitos e interesses de uma entidade.`,`c) A medição das variações ocorridas nos recursos, direitos e interesses.`,`d) A administração dos recursos escassos, buscando compatibilizá-la com as necessidades da sociedade.`,`e) O fornecimento de um conjunto básico de informações a diferentes usuários.`],ans:3,exp:`Gabarito: D. Administrar recursos escassos é função da gestão/administração. A Contabilidade fornece informações e controla o patrimônio.`},
+{q:`07. (FGV/TÉCNICO EM CONTABILIDADE - ASSISTENTE DA ASSEMBLEIA LEGISLATIVA RO 2018) Em relação ao campo de aplicação da contabilidade, assinale a afirmativa correta.`,alts:[`a) A contabilidade financeira tem como função gerar informações que permitam o planejamento das ações no ambiente operacional.`,`b) A contabilidade financeira inclui fatores como considerações políticas e ambientais.`,`c) A contabilidade gerencial abrange as informações a serem fornecidas aos gestores da entidade.`,`d) A contabilidade tributária fornece informações que relatam a essência econômica das transações.`,`e) A contabilidade tributária busca orientar investidores e credores ao decidirem onde alocar seus recursos.`],ans:2,exp:`Gabarito: C. A Contabilidade Gerencial atende aos gestores, com informações internas para planejamento e decisão.`},
+{q:`08. (FGV/CONTADOR ASSEMBLEIA LEGISLATIVA DO MARANHÃO 2013) Com relação aos conceitos básicos da Contabilidade Geral, relacione os tópicos a seguir.
+1. Objeto de estudo
+2. Campo de aplicação
+3. Finalidade econômica
+4. Usuário Externo
+5. Técnica Contábil
+( ) Escrituração
+( ) Fornecedor
+( ) Entidade
+( ) Resultado
+( ) Patrimônio
+Assinale a sequência correta.`,alts:[`a) 1 – 3 – 2 – 4 – 5`,`b) 3 – 4 – 1 – 5 – 2`,`c) 2 – 1 – 4 – 5 – 3`,`d) 5 – 4 – 2 – 3 – 1`,`e) 1 – 2 – 4 – 3 – 5`],ans:3,exp:`Gabarito: D. Escrituração é técnica contábil; fornecedor é usuário externo; entidade é campo de aplicação; resultado é finalidade econômica; patrimônio é objeto.`},
+{q:`09. (FGV/AUDITOR DE CONTROLE EXTERNO TCE RR 2025) De acordo com a equação fundamental do patrimônio, um aumento em uma conta do ativo pode ter como contrapartida uma diminuição`,alts:[`(A) no ativo, apenas.`,`(B) no patrimônio líquido, apenas.`,`(C) no ativo e no passivo.`,`(D) no ativo e no patrimônio líquido.`,`(E) no passivo e no patrimônio líquido.`],ans:0,exp:`Gabarito: A. Um ativo pode aumentar com a diminuição de outro ativo, como compra de mercadoria à vista: estoque aumenta e caixa diminui.`},
+{q:`10. (FGV/TÉCNICO EM CONTABILIDADE FUNSAUDE 2021) Uma entidade apresenta passivo a descoberto. Em relação à equação fundamental nesta entidade, assinale a opção correta.`,alts:[`(A) Passivo = Patrimônio Líquido – Ativo.`,`(B) Passivo = Ativo + Patrimônio Líquido.`,`(C) Patrimônio Líquido = Ativo + Passivo.`,`(D) Ativo = Patrimônio Líquido – Passivo.`,`(E) Ativo + Passivo + Patrimônio Líquido = 0.`],ans:1,exp:`Gabarito: B. No passivo a descoberto, o passivo supera o ativo e a situação líquida é negativa. Pela lógica cobrada pela banca: Passivo = Ativo + Patrimônio Líquido negativo.`},
+{q:`11. (FGV/ASSISTENTE DE ADMINISTRAÇÃO TCE PI 2021) A empresa Alfa foi constituída com capital social subscrito de R$ 100.000,00. O Sr. X integralizou R$ 50.000 em dinheiro. O Sr. Y integralizou veículo de R$ 30.000 e deixou R$ 20.000 para integralizar em 90 dias. No momento da constituição da empresa, o patrimônio líquido tem o valor de:`,alts:[`(A) R$ 100.000,00;`,`(B) R$ 80.000,00;`,`(C) R$ 50.000,00;`,`(D) R$ 30.000,00;`,`(E) R$ 20.000,00.`],ans:1,exp:`Gabarito: B. O PL líquido é R$ 80.000, pois R$ 20.000 ainda ficou como capital a integralizar, conta redutora do PL.`},
+{q:`12. (FGV/ASSISTENTE DE ADMINISTRAÇÃO TCE PI 2021) No que tange à natureza do saldo, as contas podem ser credoras ou devedoras. Um exemplo de conta que tem saldo de natureza devedora é:`,alts:[`(A) capital social;`,`(B) estoques;`,`(C) empréstimos;`,`(D) impostos a pagar;`,`(E) receita de vendas.`],ans:1,exp:`Gabarito: B. Estoques é conta do ativo, e contas do ativo têm natureza devedora.`},
+{q:`13. (FGV/ASSISTENTE DE ADMINISTRAÇÃO TCE PI 2021) Na apresentação do Balanço Patrimonial, as contas que compõem o grupo do Ativo representam:`,alts:[`(A) aplicações de recursos e devem ter saldo total igual ao Passivo mais Patrimônio Líquido;`,`(B) aplicações de recursos e a riqueza líquida da entidade;`,`(C) aplicações de recursos financiadas por capital de terceiros;`,`(D) origens de recursos e devem ter saldo total igual ao Passivo;`,`(E) origens de recursos para uso nas atividades operacionais.`],ans:0,exp:`Gabarito: A. O ativo representa aplicações de recursos. Pela equação: Ativo = Passivo + Patrimônio Líquido.`},
+{q:`14. (FGV/AGENTE PC RN 2021) A referência à riqueza líquida de uma entidade pode ser associada:`,alts:[`(A) à sua capacidade de liquidez imediata;`,`(B) ao montante de ativos realizáveis no exercício financeiro;`,`(C) aos valores liquidados com capital próprio;`,`(D) ao montante dos ativos deduzido dos passivos;`,`(E) ao capital social liquidado pelos proprietários.`],ans:3,exp:`Gabarito: D. Riqueza líquida corresponde ao Patrimônio Líquido: Ativo menos Passivo.`},
+{q:`15. (FGV/AGENTE PC RN 2021) A elaboração de um plano de contas requer nome, função, funcionamento e natureza. Quanto à natureza, um exemplo de conta devedora é:`,alts:[`(A) fornecedores;`,`(B) estoque;`,`(C) capital social;`,`(D) impostos a pagar;`,`(E) financiamentos.`],ans:1,exp:`Gabarito: B. Estoque é ativo, portanto possui saldo de natureza devedora.`},
+{q:`16. (FGV/AGENTE PC RN 2021) Em 01/07/2020, a Cia. Alfa contratou seguro para a frota, com cobertura de um ano, no valor de R$ 90.000, pagos à vista. No registro dessa transação, o lançamento a débito será em uma conta de:`,alts:[`(A) ajustes patrimoniais;`,`(B) ativo;`,`(C) despesa;`,`(D) passivo;`,`(E) perda.`],ans:1,exp:`Gabarito: B. Seguro pago antecipadamente é despesa antecipada, registrada inicialmente no ativo.`},
+{q:`17. (FGV/AGENTE PC RN 2021) Ao final do exercício de 2020, considerando o seguro contratado em 01/07/2020 por R$ 90.000 com cobertura de um ano, a despesa com seguros apresentada na DRE deverá totalizar:`,alts:[`(A) R$ 90.000,00;`,`(B) R$ 45.000,00;`,`(C) R$ 37.500,00;`,`(D) R$ 7.500,00;`,`(E) R$ 0,00.`],ans:1,exp:`Gabarito: B. De julho a dezembro passaram 6 meses. R$ 90.000 / 12 = R$ 7.500 por mês. 6 meses × R$ 7.500 = R$ 45.000.`},
+{q:`18. (FGV/ANALISTA ECONÔMICO BANESTES 2018) Ao analisar Balanços Patrimoniais, um analista percebe que o lado esquerdo e o lado direito sempre apresentam o mesmo total. As aplicações e origens de recursos são retratadas, respectivamente, como:`,alts:[`(A) “Ativo” e “Passivo + Patrimônio Líquido”;`,`(B) “Passivo + Patrimônio Líquido” e “Ativo”;`,`(C) “Patrimônio Líquido” e “Ativo”;`,`(D) “Patrimônio Líquido” e “Passivo”;`,`(E) “Passivo” e “Patrimônio Líquido”.`],ans:0,exp:`Gabarito: A. Aplicações de recursos ficam no Ativo; origens de recursos são Passivo e Patrimônio Líquido.`},
+{q:`19. (FGV/TÉCNICO EM CONTABILIDADE ASSEMBLEIA LEGISLATIVA DE RO 2018) Em 02/07/2018, uma empresa de turismo vendeu pacote para férias de janeiro de 2019. O valor foi pago integralmente em julho. Assinale o lançamento correto na data da venda.`,alts:[`(A) D - Caixa / C - Receita`,`(B) D - Custos dos serviços prestados / C - Receita`,`(C) D - Caixa / C - Receita antecipada`,`(D) D - Custos dos serviços prestados / C - Receita antecipada`,`(E) D - Caixa / C - Resultado de Exercícios Futuros`],ans:2,exp:`Gabarito: C. O dinheiro entrou, mas o serviço ainda não foi prestado. Assim, registra-se Caixa a débito e Receita Antecipada no passivo a crédito.`},
+{q:`20. (FGV/TÉCNICO EM CONTABILIDADE COMPESA 2018) Em relação ao patrimônio líquido de uma entidade, o valor que deve compor o saldo da conta de Capital Social é o capital`,alts:[`(A) subscrito.`,`(B) líquido.`,`(C) realizado.`,`(D) acumulado.`,`(E) autorizado.`],ans:0,exp:`Gabarito: A. A conta Capital Social registra o capital subscrito. O capital a integralizar aparece como redutora do PL.`},
+{q:`21. (FGV/AUDITOR DO MP AL 2018) Uma sociedade possuía capital social de R$ 100.000. Em 2017 os sócios aumentaram o capital com: Caixa R$ 20.000; Imóvel R$ 50.000, valor justo R$ 80.000; Veículos R$ 40.000, valor justo R$ 30.000. Assinale o valor do capital social em 31/12/2017.`,alts:[`(A) R$ 130.000,00.`,`(B) R$ 200.000,00.`,`(C) R$ 210.000,00.`,`(D) R$ 230.000,00.`,`(E) R$ 240.000,00.`],ans:3,exp:`Gabarito: D. Considerando os bens pelo valor justo: R$ 20.000 + R$ 80.000 + R$ 30.000 = R$ 130.000 de aumento. Capital final: R$ 100.000 + R$ 130.000 = R$ 230.000.`},
+{q:`22. (FGV/AUDITOR DO MP AL 2018) No Balanço Patrimonial de uma entidade, as aplicações de recursos representam`,alts:[`(A) o ativo.`,`(B) o passivo.`,`(C) o patrimônio líquido.`,`(D) o ativo e o patrimônio líquido.`,`(E) o passivo e o patrimônio líquido.`],ans:0,exp:`Gabarito: A. Ativo = aplicações de recursos. Passivo e PL = origens de recursos.`},
+{q:`23. (FGV/ANALISTA SEPOG RO 2017) Manuel e Joaquim formaram sociedade. Cada um contribuiria com R$ 50.000. Na data, cada sócio contribuiu efetivamente com R$ 40.000: Manuel com imóvel e Joaquim em dinheiro. Assinale os lançamentos contábeis gerados.`,alts:[`a) D- Ativo Circulante: R$ 50.000; D- Ativo Imobilizado: R$ 50.000; C- Capital Social: R$ 100.000.`,`b) D- Ativo Circulante: R$ 40.000; D- Ativo Imobilizado: R$ 40.000; C- Capital Social: R$ 80.000.`,`c) D- Ativo Circulante: R$ 40.000; D- Ativo Imobilizado: R$ 40.000; D- Capital Social a Integralizar: R$ 20.000; C- Capital Social Subscrito: R$ 100.000.`,`d) D- Ativo Circulante: R$ 50.000; D- Ativo Imobilizado: R$ 50.000; C- Capital Social a Integralizar: R$ 20.000; C- Capital Social: R$ 80.000.`,`e) D- Ativo Circulante: R$ 50.000; D- Investimentos: R$ 50.000; C- Capital Social a Integralizar: R$ 20.000; C- Capital Social: R$ 80.000.`],ans:2,exp:`Gabarito: C. O capital subscrito é R$ 100.000. Foram integralizados R$ 80.000 e R$ 20.000 ficaram como capital a integralizar.`},
+{q:`24. (FGV/OFICIAL DE CHANCELARIA MRE 2016) No controle do patrimônio, a riqueza líquida de uma entidade ao final de um período pode ser obtida pelo confronto de:`,alts:[`(A) ativos, receitas e provisões;`,`(B) ativos e passivos financeiros;`,`(C) bens, direitos e obrigações;`,`(D) receitas e despesas;`,`(E) obrigações exigíveis e não exigíveis.`],ans:2,exp:`Gabarito: C. A riqueza líquida decorre do confronto entre bens e direitos contra as obrigações.`},
+{q:`25. (FGV/TÉCNICO EM CONTABILIDADE CONDER 2013) São contas patrimoniais de natureza de saldo devedora`,alts:[`(A) juros ativos, adiantamento de clientes, intangível.`,`(B) salários, seguros a vencer, despesas antecipadas.`,`(C) fornecedores, adiantamento de salários, empréstimos contraídos.`,`(D) impostos a recuperar, custo de vendas, aplicações financeiras.`,`(E) adiantamento a fornecedores, empréstimos a coligadas, investimentos.`],ans:4,exp:`Gabarito: E. Todas são contas patrimoniais de ativo, portanto de natureza devedora.`},
+{q:`26. (FGV/CONTADOR SUDENE 2013) Observe as contas: Fornecedores; Impostos a Recuperar; Reserva de Lucro; Adiantamento de Salários; Estoque; Custo de Vendas e Receita do período. Assinale a equação contábil que representa o método das partidas dobradas em relação às contas listadas.`,alts:[`a) Impostos a Recuperar + Estoque + Custo de Vendas = Adiantamento de Salários + Fornecedores + Reserva de Lucro + Receita do período.`,`b) Impostos a Recuperar + Adiantamento de Salários + Estoque + Custo de Vendas = Fornecedores + Reserva de Lucro + Receita do período.`,`c) Fornecedores (–) Impostos a Recuperar (–) Reserva de Lucro + Adiantamento de Salários + Estoque (–) Custo de Vendas + Receita do período = zero.`,`d) Adiantamento de Salários (–) Impostos a Recuperar (–) Reserva de Lucro + Fornecedores (–) Estoque + Custo de Vendas + Receita do período = zero.`,`e) Receita do período (–) Custo de Vendas + Adiantamento de Salários (–) Impostos a Recuperar (–) Reserva de Lucro + Fornecedores (–) Estoque = zero.`],ans:1,exp:`Gabarito: B. Contas devedoras: Impostos a Recuperar, Adiantamento de Salários, Estoque e Custo de Vendas. Contas credoras: Fornecedores, Reserva de Lucro e Receita.`},
+{q:`27. (FGV/CONTADOR SUDENE 2013) A escrituração do pagamento em dinheiro de duplicatas no valor de $50 antes do vencimento com desconto financeiro de $2 é realizada da seguinte forma:`,alts:[`(A) D = Duplicatas a Pagar $50; C = Caixa $48; C = Desconto Obtido $2.`,`(B) D = Duplicatas a Vencer $50; C = Caixa $48; C = Desconto Obtido $2.`,`(C) D = Duplicatas a Pagar $50; D = Desconto Obtido $2; C = Caixa $48.`,`(D) D = Desconto Obtido $ 2; D = Duplicatas a Vencer $48; C = Caixa $50.`,`(E) D = Duplicatas a Vencer $50; C = Banco Conta Movimento $48; C = Desconto Obtido $2.`],ans:0,exp:`Gabarito: A. Baixa-se a obrigação pelo valor total de $50, sai caixa de $48 e reconhece-se desconto obtido de $2 como receita financeira.`},
+{q:`28. (FGV/CONTADOR ASSEMBLEIA LEGISLATIVA MA 2013) Quanto às situações patrimoniais existentes, assinale a afirmativa correta.`,alts:[`a) Um fato permutativo com contas patrimoniais de Ativo e Passivo resultará numa variação positiva ou negativa na situação líquida inicial.`,`b) A equação fundamental da contabilidade de uma situação patrimonial favorável será composta por Patrimônio Líquido igual a Ativo mais Passivo.`,`c) O resultado do exercício, quando a despesa for maior que a receita, provocará um patrimônio líquido negativo mesmo quando o patrimônio líquido apresentar saldo inicial positivo.`,`d) Uma situação líquida de passivo a descoberto é quando o saldo do Patrimônio Líquido está negativo e o Ativo positivo.`,`e) Uma situação patrimonial inconcebível é quando o Passivo é maior que o Ativo, desde que o Ativo esteja positivo.`],ans:3,exp:`Gabarito: D. Passivo a descoberto ocorre quando o passivo é maior que o ativo, deixando o patrimônio líquido negativo.`},
+{q:`29. (FGV/CONTADOR INEA 2013) Assinale a forma como uma empresa escritura o fato “débito na conta bancária de uma pessoa jurídica em razão do pagamento de empréstimos bancários acrescidos de juros da competência mensal não provisionados anteriormente”.`,alts:[`(A) D = Empréstimos Bancários; D = Juros Passivos; C = Banco conta movimento.`,`(B) D = Empréstimos Bancários; D = Juros a Pagar; C = Banco conta movimento.`,`(C) D = Banco conta movimento; C = Empréstimos Bancários; C = Juros Passivos.`,`(D) D = Banco conta movimento; C = Empréstimos Bancários; C = Juros a Pagar.`,`(E) D = Banco conta movimento; C = Empréstimos Bancários; C = Juros a Vencer.`],ans:0,exp:`Gabarito: A. Reduz-se o empréstimo a pagar com débito, reconhece-se a despesa de juros com débito, e o banco é creditado pela saída de dinheiro.`},
+{q:`30. (FGV/CONTADOR INEA 2013) A teoria da contabilidade que divide as contas em patrimoniais e de resultado é denominada`,alts:[`(A) reditualista.`,`(B) personalista.`,`(C) aziendalista.`,`(D) materialista.`,`(E) patrimonialista.`],ans:4,exp:`Gabarito: E. A teoria patrimonialista divide as contas em patrimoniais e de resultado.`}
+];
+let idx=0;
+let answers=Array(questions.length).fill(null);
+
+function save(){ /* Padrão Premium para aula: não carrega respostas marcadas automaticamente */ }
+
+function updateStats(){
+  const pct=((idx+1)/questions.length)*100;
+  const bar=document.getElementById('bar'); if(bar) bar.style.width=pct+'%';
+  const bar2=document.getElementById('bar2'); if(bar2) bar2.style.width=pct+'%';
+  const p=document.getElementById('progressPill'); if(p) p.textContent=`Questão ${idx+1} de ${questions.length}`;
+  const p2=document.getElementById('progressPill2'); if(p2) p2.textContent=`Questão ${idx+1} de ${questions.length}`;
+}
+
+function renderQuestion(){
+  updateStats();
+  const q=questions[idx];
+  document.getElementById('questionText').textContent=q.q;
+  const alts=document.getElementById('alts');
+  alts.innerHTML='';
+  const fb=document.getElementById('feedback');
+  fb.className='feedback';
+  fb.textContent='';
+  q.alts.forEach((a,i)=>{
+    const b=document.createElement('button');
+    b.className='alt';
+    b.textContent=a;
+    b.onclick=()=>choose(i);
+    if(answers[idx]===i){ b.classList.add('selected'); }
+    alts.appendChild(b);
+  });
+  document.getElementById('explainBtn').disabled=answers[idx]===null;
+}
+
+function choose(i){
+  answers[idx]=i;
+  renderQuestion();
+}
+
+function showAnswer(){
+  if(answers[idx]===null){alert('Marque uma alternativa antes.');return;}
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('answerScreen').classList.remove('hidden');
+  const q=questions[idx];
+  const letras=['A','B','C','D','E'];
+  document.getElementById('answerTitle').textContent=`Gabarito: ${letras[q.ans]}`;
+  document.getElementById('answerExplanation').textContent=q.exp;
+  updateStats();
+}
+
+function backToQuestion(){
+  document.getElementById('answerScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  renderQuestion();
+}
+
+function nextQuestion(){
+  if(idx<questions.length-1){
+    idx++;
+    document.getElementById('answerScreen').classList.add('hidden');
+    document.getElementById('quizScreen').classList.remove('hidden');
+    renderQuestion();
+  }else{showFinal();}
+}
+function prevQuestion(){if(idx>0){idx--; renderQuestion();}}
+
+function showFinal(){
+  document.getElementById('answerScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('finalScreen').classList.remove('hidden');
+  const acertos=answers.filter((a,i)=>a===questions[i].ans).length;
+  const erros=answers.filter((a,i)=>a!==null&&a!==questions[i].ans).length;
+  document.getElementById('finalScore').textContent=`Resultado da aula: ${acertos} acertos e ${erros} erros em ${questions.length} questões.`;
+  const grid=document.getElementById('resultGrid');
+  grid.innerHTML='';
+  questions.forEach((q,i)=>{
+    const d=document.createElement('div');
+    d.className='qdot '+(answers[i]===q.ans?'ok':'bad');
+    d.textContent=i+1;
+    grid.appendChild(d);
+  });
+}
+function sendFinal(){
+  const acertos=answers.filter((a,i)=>a===questions[i].ans).length;
+  const erros=answers.filter((a,i)=>a!==null&&a!==questions[i].ans).length;
+  const msg=`Olá, Professor Moreira! Concluí o Quiz Aula 1 Premium. Resultado: ${acertos} acertos e ${erros} erros de ${questions.length} questões.`;
+  window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function resetQuiz(){
+  idx=0;
+  answers=Array(questions.length).fill(null);
+  document.getElementById('finalScreen').classList.add('hidden');
+  document.getElementById('answerScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  clearCanvases();
+  renderQuestion();
+}
+
+renderQuestion();
+
+let penColor = '#1146c7';
+function setPenColor(c){ penColor=c; }
+function sizeCanvas(canvas){
+  const rect = canvas.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.max(300, Math.floor(rect.width * ratio));
+  canvas.height = Math.max(200, Math.floor(rect.height * ratio));
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle=penColor;
+}
+function initWacom(){
+  document.querySelectorAll('.wacom-canvas').forEach(canvas=>{
+    sizeCanvas(canvas);
+    let drawing=false,last=null;
+    const pos=e=>{const r=canvas.getBoundingClientRect(); const t=e.touches?e.touches[0]:e; return {x:t.clientX-r.left,y:t.clientY-r.top};};
+    const start=e=>{drawing=true;last=pos(e);e.preventDefault();};
+    const move=e=>{if(!drawing)return; const p=pos(e); const ctx=canvas.getContext('2d'); ctx.strokeStyle=penColor; ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; e.preventDefault();};
+    const end=()=>{drawing=false;last=null;};
+    canvas.addEventListener('mousedown',start); canvas.addEventListener('mousemove',move); window.addEventListener('mouseup',end);
+    canvas.addEventListener('touchstart',start,{passive:false}); canvas.addEventListener('touchmove',move,{passive:false}); canvas.addEventListener('touchend',end);
+  });
+}
+function clearCanvases(){document.querySelectorAll('.wacom-canvas').forEach(c=>c.getContext('2d').clearRect(0,0,c.width,c.height));}
+window.addEventListener('resize',()=>document.querySelectorAll('.wacom-canvas').forEach(sizeCanvas));
+load();
+initWacom();
+</script>
+</body>
+</html>
